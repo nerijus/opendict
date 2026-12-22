@@ -70,8 +70,7 @@ def main_is_frozen():
             hasattr(sys, "importers")) # old py2exe
 
 if main_is_frozen():
-    GLOBAL_HOME = os.path.realpath(os.path.join(os.path.dirname(\
-        os.path.realpath(__file__)), '../..'))
+    GLOBAL_HOME = os.path.dirname(os.path.realpath(sys.executable))
 else:
     GLOBAL_HOME = os.path.realpath(os.path.join(os.path.dirname(\
         os.path.realpath(__file__)), '..'))

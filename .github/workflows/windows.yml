@@ -1,0 +1,49 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - run: pip install -r win32/requirements.txt
+
+      - run: python win32/build.py
+
+      - name: Check that it starts
+        shell: pwsh
+        run: |
+          $p = Start-Process dist/OpenDict/OpenDict.exe -PassThru
+          $title = ''
+          foreach ($i in 1..60) {
+            Start-Sleep 1
+            $p.Refresh()
+            if ($p.HasExited) { throw "OpenDict exited with code $($p.ExitCode)" }
+            $title = $p.MainWindowTitle
+            if ($title) { break }
+          }
+          Stop-Process $p
+          # An unhandled error is shown in a window with another title
+          if ($title -ne 'OpenDict') { throw "Unexpected window title: '$title'" }
+          if (-not (Test-Path "$env:LOCALAPPDATA/OpenDict/dictionaries")) {
+            throw 'User data directory was not created'
+          }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenDict-windows
+          path: dist/OpenDict-*.zip
+          if-no-files-found: error
