@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDict – nemokama žodynų programa</title>
+<meta name="description" content="OpenDict – nemokama žodynų programa, skirta „Windows“ ir „Linux“. Veikia be interneto, gali naudotis ir DICT serveriais.">
+<link rel="canonical" href="https://nerijus.github.io/opendict/lt/">
+<link rel="alternate" hreflang="en" href="https://nerijus.github.io/opendict/">
+<link rel="alternate" hreflang="lt" href="https://nerijus.github.io/opendict/lt/">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<img src="../icon.png" alt="">
+<strong>OpenDict</strong>
+<nav><a href="../" lang="en" hreflang="en">English</a></nav>
+</header>
+<main>
+<h1>Nemokama žodynų programa, skirta „Windows“ ir „Linux“</h1>
+<p>Įsidiekite reikiamus žodynus ir ieškokite žodžių be interneto ryšio. „OpenDict“ skaito „Slowo“, „Mova“ ir DICT formatų žodynus, taip pat gali ieškoti DICT serveriuose, pavyzdžiui, dict.org.</p>
+<p><a class="button" href="https://github.com/nerijus/opendict/releases/latest">Atsisiųsti „OpenDict“</a></p>
+<p class="note">Laisvoji atvirojo kodo programa, platinama pagal GNU GPL licenciją.</p>
+<img class="shot" src="../screenshot-lt.png" width="680" height="440" alt="„OpenDict“ langas, kuriame rodomas žodžio „keyboard“ vertimas">
+
+<h2>Windows</h2>
+<p>Atsisiųskite failą, kurio pavadinimas baigiasi <code>win64.zip</code>, išskleiskite jį ir paleiskite <code>OpenDict.exe</code>. Nieko daugiau diegti nereikia.</p>
+<p class="note">Programa nepasirašyta skaitmeniniu parašu, todėl pirmą kartą ją paleidus „Windows“ gali parodyti įspėjimą.</p>
+
+<h2>Linux</h2>
+<p>Reikia „Python 3“ ir „wxPython 4“. „Fedora“ sistemoje paketas vadinasi <code>python3-wxpython4</code>, „Debian“ ir „Ubuntu“ – <code>python3-wxgtk4.0</code>. Tada paleiskite programą iš išeities tekstų:</p>
+<pre>git clone https://github.com/nerijus/opendict.git
+cd opendict
+python3 opendict.py</pre>
+<p>Norėdami įdiegti visiems naudotojams, administratoriaus (root) teisėmis įvykdykite <code>make install</code>. Tam dar reikia „gettext“.</p>
+
+<h2>Žodynai</h2>
+<p>Programoje pasirinkite <b>Įrankiai → Tvarkyti žodynus</b>, atverkite kortelę <b>Galimi</b> ir paspauskite <b>Atnaujinti sąrašą</b>. Pažymėkite žodyną ir paspauskite <b>Įdiegti</b>.</p>
+<table>
+<thead><tr><th>Pavadinimas</th><th>Dydis</th></tr></thead>
+<tbody id="dictionaries"><tr><td colspan="2"><a href="https://github.com/nerijus/opendict-addons/tree/main/Dictionaries">Visi žodynai „GitHub“ svetainėje</a></td></tr></tbody>
+</table>
+<p>Galite naudoti ir savo žodyno failą: pasirinkite <b>Žodynai → Įdiegti žodyną iš bylos</b>.</p>
+
+<h2>Daugiau</h2>
+<ul>
+<li><a href="https://github.com/nerijus/opendict">Išeities tekstai</a></li>
+<li><a href="https://github.com/nerijus/opendict/issues">Pranešti apie klaidą</a></li>
+<li><a href="../Plugin-HOWTO.html">Kaip sukurti žodyną arba papildinį</a> (anglų kalba, parašyta 2005 m., papildinių pavyzdžiai skirti „Python 2“)</li>
+</ul>
+</main>
+<footer>© 2003–2006 Martynas Jocius, 2007–2008 „Idiles Systems Ltd“. Prižiūri Nerijus Baliūnas.</footer>
+<script src="../dictionaries.js"></script>
+</body>
+</html>

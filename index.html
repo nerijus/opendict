@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDict – free dictionary program</title>
+<meta name="description" content="OpenDict is a free dictionary program for Windows and Linux. It works offline and can also use DICT servers.">
+<link rel="canonical" href="https://nerijus.github.io/opendict/">
+<link rel="alternate" hreflang="en" href="https://nerijus.github.io/opendict/">
+<link rel="alternate" hreflang="lt" href="https://nerijus.github.io/opendict/lt/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<img src="icon.png" alt="">
+<strong>OpenDict</strong>
+<nav><a href="lt/" lang="lt" hreflang="lt">Lietuviškai</a></nav>
+</header>
+<main>
+<h1>A free dictionary program for Windows and Linux</h1>
+<p>Install the dictionaries you need and look up words without an Internet connection. OpenDict reads Slowo, Mova and DICT dictionaries, and can also search DICT servers such as dict.org.</p>
+<p><a class="button" href="https://github.com/nerijus/opendict/releases/latest">Download OpenDict</a></p>
+<p class="note">Free and open source, licensed under the GNU GPL.</p>
+<img class="shot" src="screenshot-en.png" width="680" height="440" alt="OpenDict window showing the Lithuanian translation of the word “keyboard”">
+
+<h2>Windows</h2>
+<p>Download the file ending in <code>win64.zip</code>, unpack it and run <code>OpenDict.exe</code>. You do not need to install anything else.</p>
+<p class="note">The program is not signed, so Windows may show a warning when you first start it.</p>
+
+<h2>Linux</h2>
+<p>You need Python 3 and wxPython 4. The package is called <code>python3-wxpython4</code> in Fedora and <code>python3-wxgtk4.0</code> in Debian and Ubuntu. Then run OpenDict from its source code:</p>
+<pre>git clone https://github.com/nerijus/opendict.git
+cd opendict
+python3 opendict.py</pre>
+<p>To install it for all users, run <code>make install</code> as root. This also needs gettext.</p>
+
+<h2>Dictionaries</h2>
+<p>In OpenDict, choose <b>Tools → Manage Dictionaries</b>, open the <b>Available</b> tab and press <b>Update List</b>. Select a dictionary and press <b>Install</b>.</p>
+<table>
+<thead><tr><th>Name</th><th>Size</th></tr></thead>
+<tbody id="dictionaries"><tr><td colspan="2"><a href="https://github.com/nerijus/opendict-addons/tree/main/Dictionaries">See all dictionaries on GitHub</a></td></tr></tbody>
+</table>
+<p>You can also use your own dictionary file: choose <b>Dictionaries → Install Dictionary From File</b>.</p>
+
+<h2>More</h2>
+<ul>
+<li><a href="https://github.com/nerijus/opendict">Source code</a></li>
+<li><a href="https://github.com/nerijus/opendict/issues">Report a problem</a></li>
+<li><a href="Plugin-HOWTO.html">How to make a dictionary or plugin</a> (written in 2005, the plugin examples are for Python 2)</li>
+</ul>
+</main>
+<footer>Copyright © 2003–2006 Martynas Jocius, 2007–2008 Idiles Systems Ltd. Maintained by Nerijus Baliūnas.</footer>
+<script src="dictionaries.js"></script>
+</body>
+</html>
