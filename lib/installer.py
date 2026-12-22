@@ -302,7 +302,7 @@ def _installNormalPlugin(filePath):
 
         try:
             struct = {}
-            exec(data) in struct
+            exec(data, struct)
         except Exception as e:
             title = _("Installation Error")
             msg = _("Installation tool for this dictionary failed to start. " \
@@ -342,13 +342,13 @@ def _installNormalPlugin(filePath):
                 fd.close()
     except Exception as e:
         try:
-            shutil.rmtree(os.path.join(pluginsPath, topLevelDir))
+            shutil.rmtree(os.path.join(pluginsPath, topDirectory))
         except Exception as e:
-            raise _("Error while removing created directories after " \
+            raise Exception(_("Error while removing created directories after " \
                     "plugin installation failure. This may be " \
-                    "permission or disk space error.")
+                    "permission or disk space error."))
 
-        raise _("Unable to install plugin")
+        raise Exception(_("Unable to install plugin"))
 
 
     return os.path.join(info.LOCAL_HOME,
@@ -396,11 +396,11 @@ def _installPlainPlugin(filePath):
         try:
             shutil.rmtree(os.path.join(plainDictsPath, topDirectory))
         except Exception as e:
-            raise _("Error while removing created directories after " \
+            raise Exception(_("Error while removing created directories after " \
                     "plugin installation failure. This may be " \
-                    "permission or disk space error.")
+                    "permission or disk space error."))
 
-        raise _("Unable to install dictionary")
+        raise Exception(_("Unable to install dictionary"))
 
 
     return os.path.join(info.LOCAL_HOME,

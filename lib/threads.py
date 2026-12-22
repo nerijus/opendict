@@ -47,8 +47,8 @@ class Process:
         self.__C = Condition()
 
         # Seperate thread
-        self.__T = Thread(target=self.Wrapper, args=(func, param))
-        self.__T.setName("ProcessThread")
+        self.__T = Thread(target=self.Wrapper, args=(func, param),
+                          name="ProcessThread")
         self.__T.start()
 
     def __repr__(self):

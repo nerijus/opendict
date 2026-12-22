@@ -112,8 +112,7 @@ def generatePlainDictConfig(**args):
 def writePlainDictConfig(doc, path):
     """Write XML file"""
 
-    import codecs
-    fd = codecs.open(path, 'w', 'utf-8')
+    fd = open(path, 'w', encoding='utf-8', newline='\n')
     doc.writexml(fd, addindent = "  ", newl = "\n", encoding = "UTF-8")
     fd.close()
 
@@ -241,8 +240,7 @@ def generateIndexFile(index):
 def writeIndexFile(doc, path):
     """Write XML file"""
 
-    import codecs
-    fd = codecs.open(path, 'wb', 'utf-8')
+    fd = open(path, 'w', encoding='utf-8', newline='\n')
     doc.writexml(fd, addindent = "  ", newl = "\n", encoding = "UTF-8")
     fd.close()
 
@@ -512,8 +510,7 @@ def generateMainConfig(props):
 def writeConfig(doc, path):
     """Write XML file"""
 
-    import codecs
-    fd = codecs.open(path, 'w', 'utf-8')
+    fd = open(path, 'w', encoding='utf-8', newline='\n')
     doc.writexml(fd, addindent = "  ", newl = "\n", encoding = "UTF-8")
     fd.close()
 

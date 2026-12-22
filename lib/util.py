@@ -174,8 +174,8 @@ class DownloadThread:
         """Initialize variables"""
 
         self.url = url
-        self.thread = threading.Thread(target=self.worker)
-        self.thread.setDaemon(True) # Daemonize for fast exiting
+        self.thread = threading.Thread(target=self.worker,
+                                       daemon=True) # For fast exiting
         self.statusMessage = ''
         self.errorMessage = None
         self.percents = 0

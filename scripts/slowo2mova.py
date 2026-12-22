@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # slowo2mova
 # Copyright (c) 2003 Martynas Jocius <mjoc@delfi.lt>

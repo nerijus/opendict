@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # learn how to use zipfile module
 
 import sys, zipfile, os, os.path
@@ -15,6 +15,6 @@ def unzip_file_into_dir(file, dir):
             outfile.close()
 
 def main():
-    unzip_file_into_dir(open(sys.argv[1]), sys.argv[2])
+    unzip_file_into_dir(sys.argv[1], sys.argv[2])
 
 if __name__ == '__main__': main()

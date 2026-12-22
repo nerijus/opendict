@@ -26,6 +26,7 @@ Main window GUI module
 import wx
 import wx.html
 import os
+import sys
 from io import StringIO
 import traceback
 
@@ -935,7 +936,10 @@ class MainWindow(wx.Frame):
         try:
             word = word.replace('(', '').replace(')', '').replace('\n', 
                 '').replace('\r', '').replace('"', '\\"')
-            cmd = (cmd % word).encode(localeCharset)
+            cmd = cmd % word
+            # Windows accepts only text here
+            if sys.platform != 'win32':
+                cmd = cmd.encode(localeCharset)
             Process(os.system, cmd)
         except Exception as e:
             traceback.print_exc()
@@ -1053,8 +1057,7 @@ class MainWindow(wx.Frame):
                         dictInstance.getName())
       self.Bind(wx.EVT_MENU, self.onDefault, id=unid)
       
-      #self.menuDict.InsertItem(self.menuDict.GetMenuItemCount()-2, item)
-      self.menuDict.InsertItem(0, item)
+      self.menuDict.Insert(0, item)
 
 
    def removeDictionary(self, name):

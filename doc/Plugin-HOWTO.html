@@ -367,8 +367,8 @@ of this file may be similar to this one:
    &lt;module lang="Python"&gt;mydict.py&lt;/module&gt;
    &lt;encoding&gt;UTF-8&lt;/encoding&gt;
    &lt;uses-word-list&gt;False&lt;/uses-word-list&gt;
-   &lt;opendict-version&gt;0.5.7&lt;/opendict-version&gt;
-   &lt;python-version&gt;2.3&lt;/python-version&gt;
+   &lt;opendict-version&gt;0.9.0&lt;/opendict-version&gt;
+   &lt;python-version&gt;3&lt;/python-version&gt;
    &lt;platforms&gt;
       &lt;platform name="Linux" /&gt;
       &lt;platform name="BSD" /&gt;
@@ -441,7 +441,7 @@ language. Module file name is <i>mydict.py</i> as we called it in
 </p>
 
 <pre class="file-contents">
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 #
 # MyDict 0.1
@@ -457,8 +457,8 @@ Simple OpenDict plugin module
 """
 
 import sys
-import httplib
-import urllib
+import html
+import http.client
 
 
 def init(libraryPath):
@@ -485,32 +485,34 @@ class MyDict:
 
         
     def search(self, word):
-        """Search and return HTML code."""
+        """Search and return HTML code.
 
-        print type(word), len(word)
+        The word is given as bytes, encoded using the encoding
+        written in plugin.xml."""
 
         result = self.metaModule.SearchResult()
 
         try:
-            self.conn = httplib.HTTPConnection("mjoc.sig.lt")
-            self.conn.request("GET", "/index.html")
+            self.conn = http.client.HTTPConnection("example.com")
+            self.conn.request("GET", "/")
             response = self.conn.getresponse()
-            data = response.read()
+            data = response.read()  # bytes, like the word
+            text = html.escape(word.decode("UTF-8"))
 
             trans = "&lt;html&gt;&lt;body&gt;&lt;h3&gt;"
 
             if word in data:
                 trans += "Word &lt;i&gt;%s&lt;/i&gt; was found on " \
-                         "http://mjoc.sig.lt/index.html" % word
+                         "http://example.com/" % text
             else:
                 trans += "Word &lt;i&gt;%s&lt;/i&gt; was not found on " \
-                         "http://mjoc.sig.lt/index.html" % word
+                         "http://example.com/" % text
 
             trans += "&lt;/h3&gt;&lt;/body&gt;&lt;/html&gt;"
 
             result.setTranslation(trans)
 
-        except Exception, e:
+        except Exception:
             import traceback
             traceback.print_exc()
 

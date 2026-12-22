@@ -1,5 +1,4 @@
-#!/usr/bin/env python
-# -*- coding: iso-8859-1 -*-
+#!/usr/bin/env python3
 
 # OpenDict
 # Copyright (c) 2003-2006 Martynas Jocius <martynas.jocius@idiles.com>
@@ -28,15 +27,14 @@ import time
 # main_is_frozen() returns True when running the exe, and False when
 # running from a script.
 def main_is_frozen():
-    return (hasattr(sys, "frozen") or # new py2exe
-	    hasattr(sys, "importers")) # old py2exe
+    return hasattr(sys, "frozen")
 
 try:
     import wx
 except ImportError:
     print("**", file=sys.stderr)
     print("** Error: wxPython library not found", file=sys.stderr)
-    print("** Please install wxPython 2.8 or later to run OpenDict", file=sys.stderr)
+    print("** Please install wxPython 4 or later to run OpenDict", file=sys.stderr)
     print("**", file=sys.stderr)
     sys.exit(1)
 
@@ -77,25 +75,16 @@ class OpenDictApp(wx.App):
       _ = wx.GetTranslation
       _start = time.time()
 
-      wx.Version = []
-      try:
-          wx.Version = wx.__version__
-      except Exception as e:
-          try:
-              wx.Version = wx.Python.__version__
-          except:
-              pass
-
-      if wx.Version.split('.') < ['2', '8']:
+      if int(wx.__version__.split('.')[0]) < 4:
           from lib.gui import errorwin
 
           title = _("wxPython Version Error")
           msg = _("wxPython %s is installed on this system.\n\n"
-                  "OpenDict %s requires wxPython 2.8 or newer to run smoothly.\n\n"
+                  "OpenDict %s requires wxPython 4 or newer to run smoothly.\n\n"
                   "You can find wxPython at "
                   "http://www.wxpython.org or you can "
                   "install it using your system package manager.") \
-                  % (wx.Version, info.VERSION)
+                  % (wx.__version__, info.VERSION)
           errorwin.showErrorMessage(title, msg)
           return False
 
@@ -157,7 +146,7 @@ class OpenDictApp(wx.App):
 
       try:
           systemLog(INFO, "OpenDict %s" % info.VERSION)
-          systemLog(INFO, "wxPython %s" % wx.Version)
+          systemLog(INFO, "wxPython %s" % wx.__version__)
           systemLog(INFO, "Global home: %s:" % info.GLOBAL_HOME)
           systemLog(INFO, "Local home: %s" % info.LOCAL_HOME)
           systemLog(DEBUG, "Loaded in %f seconds" % (time.time() - _start))

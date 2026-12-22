@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 import os
@@ -75,7 +75,7 @@ def parsePlainConfig(xmlData):
 
     registers = doc.getElementsByTagName('plain-dictionary')
     if len(registers) == 0:
-        raise "Invalid configuration"
+        raise Exception("Invalid configuration")
 
     registerElement = registers[0]
 

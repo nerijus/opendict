@@ -23,7 +23,6 @@
 
 import wx
 import os
-import codecs
 import traceback
 
 from lib.logger import systemLog, debugLog, DEBUG, INFO, WARNING, ERROR

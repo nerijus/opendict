@@ -21,7 +21,6 @@
 
 import os
 import string
-import codecs
 
 from lib.logger import systemLog, debugLog, DEBUG, INFO, WARNING, ERROR
 from lib.misc import numVersion

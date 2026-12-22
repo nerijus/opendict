@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # Count OpenDict Code Lines
 # Copyright (c) Martynas Jocius <mjoc@delfi.lt>

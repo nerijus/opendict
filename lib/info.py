@@ -43,31 +43,10 @@ PLUGIN_DICT_DIR = os.path.join(__DICT_DIR, __PLUGIN_DICT_DIR)
 GLOBAL_HOME = None
 LOCAL_HOME = None
 
-## if sys.platform == "win32":
-##    import _winreg
-##    x = _winreg.ConnectRegistry(None, _winreg.HKEY_CURRENT_USER)
-##    try:
-##       y = _winreg.OpenKey(x, "SOFTWARE\OpenDict\Settings")
-##       GLOBAL_HOME = _winreg.QueryValueEx(y, "Path")[0]
-##    except:
-##       GLOBAL_HOME = "C:\\Program Files\\OpenDict"
-
-##    LOCAL_HOME = GLOBAL_HOME
-
-## else:
-##    if not os.path.exists(os.path.join(os.environ.get("HOME"),
-##                                       __OPENDICT_LOCAL_DIR)):
-##       os.mkdir(os.path.join(os.environ.get("HOME"), __OPENDICT_LOCAL_DIR))
-
-##    LOCAL_HOME = os.path.join(os.environ.get("HOME"), __OPENDICT_LOCAL_DIR)
-##    GLOBAL_HOME = "/usr/share/opendict"
-
-
 # main_is_frozen() returns True when running the exe, and False when 
 # running from a script. 
 def main_is_frozen():
-    return (hasattr(sys, "frozen") or # new py2exe 
-            hasattr(sys, "importers")) # old py2exe
+    return hasattr(sys, "frozen")
 
 if main_is_frozen():
     GLOBAL_HOME = os.path.dirname(os.path.realpath(sys.executable))
