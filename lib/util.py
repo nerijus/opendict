@@ -27,6 +27,8 @@ import wx
 _ = wx.GetTranslation
 
 import os
+import sys
+import shutil
 import hashlib
 import threading
 import time
@@ -94,11 +96,30 @@ def getMD5Sum(filePath):
     return generator.hexdigest()
 
 
+def _copyOldSettings():
+    """Copy settings from the program directory to the user's directory
+
+    Older versions for Windows kept user's files in the program directory.
+    Dictionaries are not copied, they are still loaded from there.
+    """
+
+    for fileName in ('opendict.xml', 'active.conf', 'agreements.txt'):
+        oldPath = os.path.join(info.GLOBAL_HOME, fileName)
+        if os.path.exists(oldPath):
+            try:
+                shutil.copyfile(oldPath,
+                                os.path.join(info.LOCAL_HOME, fileName))
+            except Exception as e:
+                systemLog(ERROR, "Unable to copy %s (%s)" % (oldPath, e))
+
+
 def makeDirectories():
     """Make needed directories if not exist"""
 
     if not os.path.exists(info.LOCAL_HOME):
         os.mkdir(info.LOCAL_HOME)
+        if sys.platform == 'win32':
+            _copyOldSettings()
 
     logDir = os.path.join(info.LOCAL_HOME, info.LOG_DIR)
 
@@ -284,7 +305,7 @@ class AgreementsManager:
         """Read data from file"""
 
         try:
-            fd = open(self.filePath)
+            fd = open(self.filePath, encoding='UTF-8')
             update = False
 
             for line in fd:
@@ -305,7 +326,7 @@ class AgreementsManager:
     def _updateFile(self):
         """Write changes to file"""
 
-        fd = open(self.filePath, 'w')
+        fd = open(self.filePath, 'w', encoding='UTF-8')
         for path in self.dictPaths:
             print(path, file=fd)
         fd.close()

@@ -77,7 +77,10 @@ else:
         os.path.realpath(__file__)), '..'))
 
 if sys.platform == 'win32':
-   LOCAL_HOME = GLOBAL_HOME
+   # The program directory is usually not writable for normal users
+   LOCAL_HOME = os.path.join(os.environ.get('LOCALAPPDATA') or
+                             os.path.expanduser('~'),
+                             'OpenDict')
 else:
    LOCAL_HOME = os.path.join(os.environ.get('HOME', GLOBAL_HOME),
                              __OPENDICT_LOCAL_DIR)
