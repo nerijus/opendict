@@ -23,7 +23,7 @@ import sys
 import os
 
 # OpenDict version
-VERSION = "0.6.8"
+VERSION = "0.9.0"
 
 # File system objects
 __OPENDICT_LOCAL_DIR = ".opendict"
