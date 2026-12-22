@@ -1,3 +1,20 @@
+2026-12-23 nerijus
+
+	* Version 0.9.0
+
+	* Python 3 and wxPython 4 are required
+
+	* Dictionaries are downloaded from GitHub, the old SourceForge address
+	  does not work
+
+	* Fix installing dictionaries from the available list
+
+	* Fix DICT server connection, word editor and invalid dictionaries
+	  windows
+
+	* Windows: new build made with PyInstaller, settings and dictionaries
+	  are kept in %LOCALAPPDATA%\OpenDict
+
 2017-11-20 nerijus
 
 	* strip whitespace when searching
