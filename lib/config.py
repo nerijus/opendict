@@ -141,7 +141,7 @@ class Configuration:
       self.set('dict-server-encoding', 'UTF-8')
 
       self.repository = \
-               'https://opendict.sourceforge.net/Repository/Data/opendict-add-ons.xml'
+               'https://nerijus.github.io/opendict-addons/opendict-add-ons.xml'
 
 
    def get(self, name):
