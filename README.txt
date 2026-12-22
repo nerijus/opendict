@@ -44,4 +44,4 @@ icon.
 Help
 ~~~~
 
-For more information visit http://opendict.sf.net and https://github.com/nerijus/opendict.
+For more information visit https://nerijus.github.io/opendict/ and https://github.com/nerijus/opendict.
