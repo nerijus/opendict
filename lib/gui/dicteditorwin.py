@@ -21,7 +21,6 @@
 
 # TODO: not usable yet, needs some work with encodings, gui, etc.
 
-from wx.lib.rcsizer import RowColSizer
 import wx
 import os
 import codecs
@@ -46,17 +45,17 @@ class EditWordWindow(wx.Frame):
 
         vboxMain = wx.BoxSizer(wx.VERTICAL)
         hboxButtons = wx.BoxSizer(wx.HORIZONTAL)
-        self.boxInfo = RowColSizer()
+        self.boxInfo = wx.GridBagSizer(2, 2)
 
 
         self.boxInfo.Add(wx.StaticText(self, -1, _("Word: "), pos=(-1, -1)),
                          flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
-                         row=0, col=0, border=1)
+                         pos=(0, 0))
 
         self.entryWord = wx.TextCtrl(self, -1, word)
         self.entryWord.Disable()
         self.boxInfo.Add(self.entryWord, flag=wx.EXPAND,
-                         row=0, col=1, border=1)
+                         pos=(0, 1))
 
 
         self.transLabels = {}
@@ -110,7 +109,7 @@ class EditWordWindow(wx.Frame):
         self.transLabels[len(self.transLabels)] = transLabel
         self.boxInfo.Add(transLabel,
                          flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTRE_VERTICAL,
-                         row=len(self.transLabels), col=0, border=1)
+                         pos=(len(self.transLabels), 0))
 
         text = wx.TextCtrl(self, -1,
                           "",
@@ -119,8 +118,7 @@ class EditWordWindow(wx.Frame):
         self.textEntries[len(self.textEntries)] = text
 
         self.boxInfo.Add(text, flag=wx.EXPAND,
-                         row=len(self.textEntries),
-                         col=1, border=1)
+                         pos=(len(self.textEntries), 1))
 
         self.Fit()
         self.SetSize((500, -1))

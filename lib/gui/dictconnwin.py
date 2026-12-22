@@ -20,7 +20,6 @@
 #
 
 import wx
-from wx.lib.rcsizer import RowColSizer
 import traceback
 
 from lib.logger import systemLog, debugLog, DEBUG, INFO, WARNING, ERROR
@@ -47,59 +46,58 @@ class DictConnWindow(wx.Frame):
       vboxMain = wx.BoxSizer(wx.VERTICAL)
 
       hboxButtons = wx.BoxSizer(wx.HORIZONTAL)
-      hboxServer = RowColSizer()
+      hboxServer = wx.GridBagSizer(2, 2)
 
       #
       # Server address row
       #
       hboxServer.Add(wx.StaticText(self, -1, _("Server: ")),
                      flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
-                     row=0, col=0, border=1)
+                     pos=(0, 0))
 
       servers = ['dict.org', 'localhost']
       self.entryServer = wx.ComboBox(self, -1,
           self.app.config.get('dictServer'), wx.Point(-1, -1),
                               wx.Size(-1, -1), servers, wx.CB_DROPDOWN)
-      hboxServer.Add(self.entryServer, flag=wx.EXPAND, row=0, col=1, border=1)
+      hboxServer.Add(self.entryServer, flag=wx.EXPAND, pos=(0, 1))
       hboxServer.Add(wx.Button(self, 1000, _("Default Server")),
-                     flag=wx.EXPAND, row=0, col=2, border=5)
+                     flag=wx.EXPAND, pos=(0, 2))
 
       #
       # Port entry row
       #
       hboxServer.Add(wx.StaticText(self, -1, _("Port: ")),
                      flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
-                     row=1, col=0, border=1)
+                     pos=(1, 0))
       hboxServer.Add(wx.Button(self, 1001, _("Default Port")),
-                     flag=wx.EXPAND, row=1, col=2, border=5)
+                     flag=wx.EXPAND, pos=(1, 2))
 
       self.entryPort = wx.TextCtrl(self, -1,
                                   self.app.config.get('dictServerPort'))
-      hboxServer.Add(self.entryPort, flag=wx.EXPAND, row=1, col=1, border=1)
+      hboxServer.Add(self.entryPort, flag=wx.EXPAND, pos=(1, 1))
 
       #
       # Database selection row
       #
       hboxServer.Add(wx.StaticText(self, -1, _("Database: ")),
                      flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
-                     row=2, col=0, border=1)
+                     pos=(2, 0))
 
       self.msgSearchInAll = _("Search in all databases")
       self.choiceDB = wx.ComboBox(self, 1002, self.msgSearchInAll,
                                  choices=[self.msgSearchInAll],
                                  style=wx.TE_READONLY)
-      self.choiceDB.SetInsertionPoint(0)
-      hboxServer.Add(self.choiceDB, flag=wx.EXPAND, row=2, col=1, border=1)
+      hboxServer.Add(self.choiceDB, flag=wx.EXPAND, pos=(2, 1))
 
       hboxServer.Add(wx.Button(self, 1003, _("Fetch List")), #size=(-1, 18)),
-                     flag=wx.EXPAND, row=2, col=2, border=1)
+                     flag=wx.EXPAND, pos=(2, 2))
 
       #
       # Encoding selection row
       #
       hboxServer.Add(wx.StaticText(self, -1, _("Character encoding: ")),
                      flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
-                     row=3, col=0, border=1)
+                     pos=(3, 0))
 
       encNames = list(misc.encodings.keys())
       encValues = list(misc.encodings.values())
@@ -110,7 +108,7 @@ class DictConnWindow(wx.Frame):
                               wx.Size(-1, -1), encNames,
                               wx.CB_DROPDOWN | wx.CB_READONLY)
 
-      hboxServer.Add(self.entryEncoding, flag=wx.EXPAND, row=3, col=1, border=1)
+      hboxServer.Add(self.entryEncoding, flag=wx.EXPAND, pos=(3, 1))
 
       #hboxServer.Add(wx.StaticText(self, -1, _("Strategy: ")),
       #               flag=wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL,
@@ -138,9 +136,9 @@ class DictConnWindow(wx.Frame):
 
       self.CreateStatusBar()
 
-      self.SetSizer(vboxMain)
-      self.Fit()
-      self.SetSize((500, -1))
+      self.SetSizerAndFit(vboxMain)
+      # Translated labels may need more than the default width
+      self.SetSize((max(500, self.GetSize().width), -1))
 
       self.timerUpdateDB = wx.Timer(self, 1006)
       self.timerConnect = wx.Timer(self, 1007)
@@ -174,7 +172,6 @@ class DictConnWindow(wx.Frame):
                   self.choiceDB.Append(name)
                self.SetStatusText(_("Done"))
                self.choiceDB.SetValue(self.msgSearchInAll)
-               self.choiceDB.SetInsertionPoint(0)
             elif obj != None:
                self.SetStatusText(_("Receiving database list..."))
                self.update = Process(obj.getdbdescs)
