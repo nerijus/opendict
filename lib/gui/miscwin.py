@@ -30,6 +30,18 @@ from lib.gui import errorwin
 _ = wx.GetTranslation
 
 
+def setFrameBackground(frame):
+   """Use the dialog background colour for the frame
+
+   On Windows frames have a dark grey background by default, which is
+   visible around the controls placed directly on the frame.
+   """
+
+   if wx.Platform == '__WXMSW__':
+      frame.SetBackgroundColour(
+         wx.SystemSettings.GetColour(wx.SYS_COLOUR_BTNFACE))
+
+
 class PluginLicenceWindow(wx.Dialog):
 
    def __init__(self, parent, id, title, msg, pos=wx.DefaultPosition,

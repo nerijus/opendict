@@ -27,6 +27,7 @@ from lib.parser import DictConnection
 from lib.extra import dictclient
 from lib.threads import Process
 from lib.gui import errorwin
+from lib.gui import miscwin
 from lib import misc
 
 _ = wx.GetTranslation
@@ -39,6 +40,7 @@ class DictConnWindow(wx.Frame):
    def __init__(self, parent, id, title, pos=wx.DefaultPosition,
                 size=wx.DefaultSize, style=wx.DEFAULT_FRAME_STYLE):
       wx.Frame.__init__(self, parent, id, title, pos, size, style)
+      miscwin.setFrameBackground(self)
 
       self.parent = parent
       self.app = wx.GetApp()

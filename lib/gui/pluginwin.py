@@ -29,6 +29,7 @@ import traceback
 import time
 
 from lib.gui import errorwin
+from lib.gui import miscwin
 from lib import installer
 from lib import dicttype
 from lib import info
@@ -55,6 +56,7 @@ class PluginManagerWindow(wx.Frame):
    def __init__(self, parent, id, title, pos=wx.DefaultPosition,
                 size=wx.DefaultSize, style=wx.DEFAULT_FRAME_STYLE):
       wx.Frame.__init__(self, parent, id, title, pos, size, style)
+      miscwin.setFrameBackground(self)
 
       self.app = wx.GetApp()
       self.mainWin = parent

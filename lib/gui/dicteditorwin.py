@@ -30,6 +30,7 @@ from lib.logger import systemLog, debugLog, DEBUG, INFO, WARNING, ERROR
 from lib.misc import encodings, printError
 from lib.parser import TMXParser
 from lib.gui import errorwin
+from lib.gui import miscwin
 from lib import info
 from lib import dicteditor
 
@@ -42,6 +43,7 @@ class EditWordWindow(wx.Frame):
     def __init__(self, word, parent, id, title, pos=wx.DefaultPosition,
              size=wx.DefaultSize, style=wx.DEFAULT_FRAME_STYLE):
         wx.Frame.__init__(self, parent, id, title, pos, size, style)
+        miscwin.setFrameBackground(self)
 
         vboxMain = wx.BoxSizer(wx.VERTICAL)
         hboxButtons = wx.BoxSizer(wx.HORIZONTAL)
@@ -293,6 +295,7 @@ class DictEditorWindow(wx.Frame):
     def __init__(self, parent, id, title, pos=wx.DefaultPosition,
                  size=wx.DefaultSize, style=wx.DEFAULT_FRAME_STYLE):
         wx.Frame.__init__(self, parent, id, title, pos, size, style)
+        miscwin.setFrameBackground(self)
 
         self.app = wx.GetApp()
         self.CreateStatusBar()

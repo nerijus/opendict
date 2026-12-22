@@ -117,6 +117,7 @@ class MainWindow(wx.Frame):
    def __init__(self, parent, id, title, pos=wx.DefaultPosition,
                 size=wx.DefaultSize, style=wx.DEFAULT_FRAME_STYLE):
       wx.Frame.__init__(self, parent, id, title, pos, size, style)
+      miscwin.setFrameBackground(self)
 
       self.app = wx.GetApp()
       self.printer = wx.html.HtmlEasyPrinting()
