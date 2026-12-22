@@ -444,7 +444,7 @@ class PluginManagerWindow(wx.Frame):
 
    def onAvailableSelected(self, event):
 
-      self.currentAvailItemSelection = event.m_itemIndex
+      self.currentAvailItemSelection = event.GetIndex()
       self.buttonInstall.Enable(1)
       self.showAvailableInfo()
 
@@ -479,8 +479,7 @@ class PluginManagerWindow(wx.Frame):
    def setInstalledDicts(self, dictNames):
        """Clear the list of installed dictionaries and set new items"""
 
-       for i in range(self.installedList.GetCount()):
-           self.installedList.Delete(i)
+       self.installedList.Clear()
 
        dictNames.sort()
        i = 0
