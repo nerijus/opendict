@@ -15,9 +15,9 @@ universal and easy to use for desktop users and developers.
 Requirements
 ~~~~~~~~~~~~
 
-   - Python >= 2.4
-   - wxPython >= 2.6
-   - gettext >= 0.14
+   - Python >= 3
+   - wxPython >= 4
+   - gettext
 
 
 Quick Installation
