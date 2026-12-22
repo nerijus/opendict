@@ -122,9 +122,9 @@ class InvalidDictWindow(wx.Dialog):
       vboxButtons.Add(self.buttonClose, 0, wx.ALL, 5)
 
       vbox.Add(vboxButtons, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
-      self.SetSizer(vbox)
-
-      self.Fit()
+      # Also sets the minimum size: on Wayland, Fit() alone leaves the
+      # window too small to show its contents
+      self.SetSizerAndFit(vbox)
 
 
    def onRemove(self, event):
